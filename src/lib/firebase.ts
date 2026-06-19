@@ -4,12 +4,12 @@ import { getAuth } from "firebase/auth";
 import { getAI, GoogleAIBackend } from "firebase/ai";
 
 const firebaseConfig = {
-  projectId: "prospector-crm-2026",
-  appId: "1:166048639775:web:0d0b128015a7e3e5341e2a",
-  storageBucket: "prospector-crm-2026.firebasestorage.app",
-  apiKey: "AIzaSyCF2NcUxLXMXIZNCwR2dOsfR3u0DAmxGjY",
-  authDomain: "prospector-crm-2026.firebaseapp.com",
-  messagingSenderId: "166048639775",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
 };
 
 // Initialize Firebase only if it hasn't been initialized already
