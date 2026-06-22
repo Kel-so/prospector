@@ -191,7 +191,7 @@ export default function FormPage() {
   const submitForm = async () => {
     setLoading(true);
     try {
-      await addDoc(collection(db, "leads"), {
+      const leadData = {
         ...contact,
         service,
         items: cart,
@@ -201,7 +201,18 @@ export default function FormPage() {
         priceEstimate: getExactPrice(),
         source: "inbound",
         createdAt: new Date()
-      });
+      };
+
+      // 1. Salvar no Firebase
+      await addDoc(collection(db, "leads"), leadData);
+
+      // 2. Disparar E-mails (Assíncrono, não trava a tela do cliente)
+      fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(leadData),
+      }).catch(err => console.error("Erro no disparo de email:", err));
+
       setStep(9);
     } catch (error) {
       console.error("Erro ao salvar:", error);
